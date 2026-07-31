@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#11120f" />
+  <meta name="description" content="Balta Burger — orman lezzetleri, imza burgerler ve barınaklar." />
+  <title>Balta Burger — Hayvan Gibi Yerim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #11120f;
+      --ink-2: #181a16;
+      --cream: #f1e7d6;
+      --cream-2: #ddd0bb;
+      --rust: #ad3524;
+      --rust-dark: #742317;
+      --moss: #becb64;
+      --moss-dark: #77813f;
+      --wood: #7a5141;
+      --line: rgba(241, 231, 214, .18);
+      --muted: rgba(241, 231, 214, .68);
+      --shadow: 0 30px 90px rgba(0, 0, 0, .32);
+      --display: "Big Shoulders Display", sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background: var(--ink);
+      font-family: var(--body);
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--moss); color: var(--ink); }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .075;
+      z-index: 1000;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--ink);
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+    .loader.done { opacity: 0; visibility: hidden; }
+    .loader-inner { text-align: center; }
+    .loader-mark {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rust);
+      transform: rotate(-8deg);
+      animation: loader-hit .9s cubic-bezier(.2,.75,.2,1) infinite alternate;
+    }
+    .loader-mark svg { width: 46px; }
+    .loader-word {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    @keyframes loader-hit { to { transform: rotate(10deg) translateY(4px); } }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      padding: 0 clamp(20px, 4vw, 64px);
+      border-bottom: 1px solid transparent;
+      transition: background .3s ease, border-color .3s ease, height .3s ease;
+    }
+    .site-header.scrolled {
+      height: 68px;
+      background: rgba(17,18,15,.86);
+      backdrop-filter: blur(18px);
+      border-color: var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+    .brand-word {
+      display: flex;
+      flex-direction: column;
+      line-height: .84;
+      font-family: var(--display);
+      text-transform: uppercase;
+    }
+    .brand-word strong { font-size: 1.45rem; letter-spacing: .03em; }
+    .brand-word small { font-size: .68rem; letter-spacing: .26em; color: var(--moss); }
+
+    .nav { display: flex; align-items: center; gap: 34px; }
+    .nav a {
+      position: relative;
+      font-size: .76rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(241,231,214,.82);
+    }
+    .nav a:not(.nav-cta)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -8px;
+      height: 2px;
+      background: var(--moss);
+      transition: right .25s ease;
+    }
+    .nav a:hover::after { right: 0; }
+    .nav-cta {
+      padding: 12px 18px;
+      border: 1px solid rgba(241,231,214,.5);
+      border-radius: 999px;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .nav-cta:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream);
+      place-items: center;
+      cursor: pointer;
+    }
+    .menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+      width: 19px; height: 1.5px; background: currentColor; display: block; position: relative;
+    }
+    .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+      padding: 118px clamp(20px, 4vw, 64px) 54px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(190,203,100,.09), transparent 30%),
+        radial-gradient(circle at 75% 50%, rgba(173,53,36,.12), transparent 34%),
+        linear-gradient(135deg, #11120f 0%, #171913 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      width: 72vw;
+      height: 72vw;
+      right: -37vw;
+      top: -24vw;
+      border: 1px solid rgba(241,231,214,.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 110px rgba(241,231,214,.018), 0 0 0 220px rgba(241,231,214,.012);
+    }
+
+    .hero-copy {
+      align-self: center;
+      padding-right: clamp(10px, 5vw, 80px);
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 18px;
+      color: var(--moss);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    .hero h1 {
+      margin: 0;
+      max-width: 880px;
+      font-family: var(--display);
+      font-size: clamp(5.2rem, 10.8vw, 10.6rem);
+      font-weight: 800;
+      line-height: .73;
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+    .hero h1 span { display: block; }
+    .hero h1 .stroke {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--cream);
+      opacity: .86;
+    }
+    .hero h1 .rust { color: var(--rust); }
+    .hero-lower {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) auto;
+      align-items: end;
+      gap: 32px;
+      margin-top: 36px;
+    }
+    .hero-text { color: var(--muted); font-size: 1rem; line-height: 1.75; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      min-height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--moss); color: var(--ink); }
+    .btn-secondary { color: var(--cream); border: 1px solid var(--line); background: transparent; }
+    .btn svg { width: 17px; height: 17px; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 690px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .hero-frame {
+      position: relative;
+      width: min(100%, 560px);
+      border-radius: 210px 210px 18px 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--rust);
+      transform: rotate(1.25deg);
+    }
+    .hero-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,18,15,.68), transparent 46%);
+      pointer-events: none;
+    }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; transform: scale(1.035); }
+    .hero-badge {
+      position: absolute;
+      left: -38px;
+      bottom: 42px;
+      z-index: 4;
+      width: 154px;
+      height: 154px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--moss);
+      color: var(--ink);
+      box-shadow: 0 18px 50px rgba(0,0,0,.3);
+      transform: rotate(-10deg);
+    }
+    .hero-badge strong {
+      font-family: var(--display);
+      font-size: 1.55rem;
+      line-height: .86;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .hero-number {
+      position: absolute;
+      right: -16px;
+      top: 56px;
+      z-index: 5;
+      font-family: var(--display);
+      font-size: 7rem;
+      font-weight: 800;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(241,231,214,.45);
+      transform: rotate(90deg);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      left: clamp(20px, 4vw, 64px);
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(241,231,214,.48);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .scroll-hint::before { content: ""; width: 56px; height: 1px; background: currentColor; }
+
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      background: var(--rust);
+      color: var(--cream);
+      border-top: 1px solid rgba(241,231,214,.25);
+      border-bottom: 1px solid rgba(241,231,214,.25);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+      will-change: transform;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 16px 28px;
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee-item::after { content: "✦"; color: var(--moss); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .section { padding: clamp(88px, 10vw, 150px) clamp(20px, 4vw, 64px); }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 64px;
+    }
+    .section-kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--moss);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(4.2rem, 8vw, 8rem);
+      font-weight: 800;
+      line-height: .78;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+    .section-copy { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+
+    .burgers { background: var(--cream); color: var(--ink); position: relative; }
+    .burgers .section-kicker { color: var(--rust); }
+    .burgers .section-copy { color: rgba(17,18,15,.64); }
+    .burger-stage {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 660px;
+      border-top: 1px solid rgba(17,18,15,.18);
+      border-bottom: 1px solid rgba(17,18,15,.18);
+    }
+    .burger-tabs { border-right: 1px solid rgba(17,18,15,.18); }
+    .burger-tab {
+      width: 100%;
+      min-height: 112px;
+      padding: 18px 10px 18px 0;
+      border: 0;
+      border-bottom: 1px solid rgba(17,18,15,.14);
+      background: transparent;
+      color: rgba(17,18,15,.42);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: color .25s ease, padding-left .25s ease;
+    }
+    .burger-tab span {
+      width: 28px;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      font-weight: 700;
+    }
+    .burger-tab strong {
+      font-family: var(--display);
+      font-size: 2.4rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .burger-tab.active { color: var(--ink); padding-left: 18px; }
+    .burger-tab.active span { color: var(--rust); }
+
+    .burger-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(320px, .95fr) minmax(300px, 1.05fr);
+      min-height: 660px;
+      overflow: hidden;
+    }
+    .burger-info {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(38px, 6vw, 88px);
+    }
+    .burger-number {
+      color: var(--rust);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .burger-name {
+      margin: 18px 0 10px;
+      font-family: var(--display);
+      font-size: clamp(4.2rem, 7.2vw, 7.2rem);
+      line-height: .76;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .burger-type { margin: 0 0 26px; color: rgba(17,18,15,.48); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .72rem; }
+    .burger-desc { max-width: 520px; margin: 0; color: rgba(17,18,15,.66); line-height: 1.75; }
+    .burger-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .pill {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,18,15,.22);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .pill.dark { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+    .burger-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      background:
+        radial-gradient(circle at center, rgba(190,203,100,.92) 0 27%, transparent 27.4%),
+        repeating-radial-gradient(circle at center, transparent 0 42px, rgba(17,18,15,.055) 43px 44px),
+        var(--cream-2);
+      overflow: hidden;
+    }
+    .burger-art::after {
+      content: attr(data-word);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-10deg);
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(7rem, 15vw, 15rem);
+      color: rgba(17,18,15,.04);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .burger-art img {
+      position: relative;
+      z-index: 2;
+      width: min(88%, 680px);
+      filter: drop-shadow(0 34px 25px rgba(17,18,15,.22));
+      transform: translateY(12px) scale(1.02);
+      transition: opacity .3s ease, transform .45s cubic-bezier(.2,.75,.2,1);
+    }
+    .burger-art.switching img { opacity: 0; transform: translateY(28px) scale(.94); }
+
+    .story {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, .9fr) minmax(0, 1.1fr);
+      gap: clamp(44px, 8vw, 110px);
+      align-items: center;
+    }
+    .story-visual {
+      position: relative;
+      min-height: 720px;
+    }
+    .story-photo {
+      position: absolute;
+      inset: 0 11% 0 0;
+      border-radius: 18px 180px 18px 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+    .story-card {
+      position: absolute;
+      right: 0;
+      bottom: 56px;
+      width: min(300px, 58%);
+      padding: 28px;
+      background: var(--moss);
+      color: var(--ink);
+      transform: rotate(2deg);
+      box-shadow: var(--shadow);
+    }
+    .story-card strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 3.3rem;
+      line-height: .82;
+      text-transform: uppercase;
+    }
+    .story-card span { display: block; margin-top: 14px; font-size: .84rem; line-height: 1.55; }
+    .story-copy .section-title { margin-bottom: 34px; }
+    .story-copy > p { max-width: 620px; color: var(--muted); line-height: 1.85; font-size: 1.04rem; }
+    .values { margin-top: 46px; border-top: 1px solid var(--line); }
+    .value-row {
+      display: grid;
+      grid-template-columns: 58px 160px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .value-row small { color: var(--rust); font-weight: 700; }
+    .value-row strong { font-family: var(--display); font-size: 1.55rem; text-transform: uppercase; letter-spacing: .03em; }
+    .value-row span { color: var(--muted); line-height: 1.55; }
+
+    .quote-band {
+      position: relative;
+      overflow: hidden;
+      min-height: 460px;
+      display: grid;
+      place-items: center;
+      padding: 70px 20px;
+      background: var(--rust);
+      color: var(--cream);
+      text-align: center;
+    }
+    .quote-band::before, .quote-band::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(241,231,214,.22);
+      border-radius: 50%;
+    }
+    .quote-band::before { left: -120px; top: -150px; }
+    .quote-band::after { right: -100px; bottom: -170px; }
+    .quote-band blockquote {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      max-width: 1100px;
+      font-family: var(--display);
+      font-size: clamp(4.4rem, 9.5vw, 10rem);
+      font-weight: 800;
+      line-height: .72;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+    .quote-band blockquote span { color: var(--moss); }
+
+    .shelters { background: var(--cream); color: var(--ink); }
+    .shelters .section-kicker { color: var(--rust); }
+    .shelters .section-copy { color: rgba(17,18,15,.6); }
+    .branch-tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 19px; color: rgba(17,18,15,.45); }
+    .branch-search {
+      width: 100%;
+      height: 58px;
+      padding: 0 20px 0 54px;
+      border: 1px solid rgba(17,18,15,.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,.25);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .branch-search:focus { border-color: var(--rust); background: rgba(255,255,255,.5); }
+    .branch-count {
+      min-width: 170px;
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid rgba(17,18,15,.18);
+      border-left: 1px solid rgba(17,18,15,.18);
+    }
+    .branch {
+      position: relative;
+      min-height: 228px;
+      padding: 28px;
+      border-right: 1px solid rgba(17,18,15,.18);
+      border-bottom: 1px solid rgba(17,18,15,.18);
+      overflow: hidden;
+      transition: background .25s ease, color .25s ease;
+    }
+    .branch:hover { background: var(--ink); color: var(--cream); }
+    .branch-no { font-size: .66rem; letter-spacing: .18em; color: var(--rust); font-weight: 700; }
+    .branch h3 { margin: 46px 0 4px; font-family: var(--display); font-size: 2.65rem; line-height: .9; text-transform: uppercase; }
+    .branch p { margin: 0; color: rgba(17,18,15,.53); font-size: .84rem; }
+    .branch:hover p { color: var(--muted); }
+    .branch-arrow {
+      position: absolute;
+      right: 22px;
+      top: 22px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      transform: rotate(-45deg);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .branch:hover .branch-arrow { transform: rotate(0); background: var(--moss); color: var(--ink); border-color: var(--moss); }
+    .branch.hidden { display: none; }
+
+    .franchise {
+      position: relative;
+      overflow: hidden;
+      background: var(--moss);
+      color: var(--ink);
+    }
+    .franchise-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+      gap: 50px;
+      align-items: end;
+    }
+    .franchise .section-kicker { color: var(--rust-dark); }
+    .franchise .section-title { font-size: clamp(4.6rem, 8.6vw, 9.3rem); }
+    .franchise-side p { margin: 0 0 28px; max-width: 480px; line-height: 1.75; color: rgba(17,18,15,.68); }
+    .franchise .btn-primary { background: var(--ink); color: var(--cream); }
+    .axe-outline {
+      position: absolute;
+      right: -4vw;
+      top: -80px;
+      width: min(42vw, 610px);
+      opacity: .06;
+      transform: rotate(13deg);
+      pointer-events: none;
+    }
+
+    .footer {
+      padding: 70px clamp(20px, 4vw, 64px) 28px;
+      background: var(--ink);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.15fr .65fr .65fr;
+      gap: 50px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .footer-logo img { width: 70px; height: 70px; object-fit: contain; object-position: center; border-radius: 50%; background: var(--cream); }
+    .footer-logo strong { font-family: var(--display); font-size: 3.2rem; line-height: .8; text-transform: uppercase; }
+    .footer-brand p { max-width: 420px; color: var(--muted); line-height: 1.7; }
+    .footer-col h4 { margin: 0 0 20px; color: var(--moss); font-size: .7rem; letter-spacing: .19em; text-transform: uppercase; }
+    .footer-col a { display: block; margin: 12px 0; color: var(--muted); transition: color .2s ease, transform .2s ease; }
+    .footer-col a:hover { color: var(--cream); transform: translateX(4px); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 24px;
+      color: rgba(241,231,214,.38);
+      font-size: .72rem;
+    }
+
+    .menu-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+    .menu-modal.open { visibility: visible; opacity: 1; }
+    .menu-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(10px); }
+    .menu-sheet {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: min(760px, 100%);
+      padding: 82px clamp(24px, 6vw, 70px) 50px;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform .48s cubic-bezier(.2,.75,.2,1);
+    }
+    .menu-modal.open .menu-sheet { transform: translateX(0); }
+    .menu-close {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(17,18,15,.2);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+    .menu-sheet h2 { margin: 0 0 8px; font-family: var(--display); font-size: clamp(4.2rem, 9vw, 7.5rem); line-height: .78; text-transform: uppercase; }
+    .menu-sheet > p { margin: 0 0 42px; color: rgba(17,18,15,.56); }
+    .modal-item {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 20px 0;
+      border-top: 1px solid rgba(17,18,15,.15);
+    }
+    .modal-item img { width: 84px; height: 72px; object-fit: contain; }
+    .modal-item h3 { margin: 0 0 5px; font-family: var(--display); font-size: 1.75rem; text-transform: uppercase; }
+    .modal-item p { margin: 0; color: rgba(17,18,15,.56); font-size: .8rem; line-height: 1.4; }
+    .modal-item span { white-space: nowrap; font-weight: 700; font-size: .76rem; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: 1fr .78fr; }
+      .hero-lower { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 610px; }
+      .hero-badge { left: -16px; width: 130px; height: 130px; }
+      .burger-stage { grid-template-columns: 220px 1fr; }
+      .burger-panel { grid-template-columns: 1fr; }
+      .burger-art { min-height: 330px; order: -1; }
+      .burger-info { padding-top: 42px; padding-bottom: 42px; }
+      .branch-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .site-header { height: 70px; padding: 0 20px; }
+      .menu-toggle { display: grid; }
+      .nav {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 90px 28px 40px;
+        background: var(--ink);
+        transform: translateX(100%);
+        transition: transform .38s cubic-bezier(.2,.75,.2,1);
+      }
+      body.menu-open .nav { transform: translateX(0); }
+      .nav a { font-family: var(--display); font-size: 3rem; line-height: .9; }
+      .nav-cta { border: 0; padding: 0; }
+      .hero { grid-template-columns: 1fr; padding: 118px 20px 56px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { font-size: clamp(5.6rem, 21vw, 9rem); }
+      .hero-visual { min-height: 570px; margin-top: 46px; }
+      .hero-frame { width: min(94%, 520px); }
+      .scroll-hint { display: none; }
+      .section { padding-left: 20px; padding-right: 20px; }
+      .section-head { grid-template-columns: 1fr; gap: 22px; }
+      .burger-stage { grid-template-columns: 1fr; }
+      .burger-tabs { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(17,18,15,.18); scrollbar-width: none; }
+      .burger-tabs::-webkit-scrollbar { display: none; }
+      .burger-tab { min-width: 190px; min-height: 84px; padding: 16px; border-right: 1px solid rgba(17,18,15,.14); border-bottom: 0; }
+      .burger-tab strong { font-size: 1.8rem; }
+      .burger-tab.active { padding-left: 24px; }
+      .burger-panel { min-height: auto; }
+      .burger-art { min-height: 390px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-visual { min-height: 620px; }
+      .story-photo { right: 7%; }
+      .value-row { grid-template-columns: 42px 130px 1fr; }
+      .branch-grid { grid-template-columns: repeat(2, 1fr); }
+      .franchise-wrap { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 560px) {
+      .brand-word strong { font-size: 1.2rem; }
+      .brand-word small { font-size: .58rem; }
+      .hero h1 { font-size: clamp(5rem, 24vw, 7.4rem); line-height: .75; }
+      .hero-lower { margin-top: 28px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .hero-visual { min-height: 510px; }
+      .hero-badge { width: 112px; height: 112px; left: -2px; bottom: 24px; }
+      .hero-badge strong { font-size: 1.25rem; }
+      .hero-number { font-size: 5rem; right: -30px; }
+      .section-title { font-size: clamp(3.8rem, 18vw, 5.3rem); }
+      .burger-name { font-size: clamp(4.2rem, 20vw, 6rem); }
+      .burger-art { min-height: 300px; }
+      .burger-info { padding: 34px 22px 44px; }
+      .story-visual { min-height: 510px; }
+      .story-photo { right: 0; border-radius: 14px 110px 14px 14px; }
+      .story-card { width: 66%; right: -3px; bottom: 24px; padding: 22px; }
+      .story-card strong { font-size: 2.5rem; }
+      .value-row { grid-template-columns: 34px 1fr; gap: 8px 14px; }
+      .value-row span { grid-column: 2; }
+      .quote-band { min-height: 360px; }
+      .quote-band blockquote { font-size: clamp(4rem, 20vw, 6.5rem); }
+      .branch-tools { grid-template-columns: 1fr; }
+      .branch-grid { grid-template-columns: 1fr; }
+      .branch { min-height: 190px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+      .footer-bottom { flex-direction: column; }
+      .modal-item { grid-template-columns: 66px 1fr; }
+      .modal-item img { width: 66px; height: 58px; }
+      .modal-item > span { grid-column: 2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M31 7c8 3 15 10 18 18L34 35 21 22 31 7Z" fill="#11120f"/><path d="m29 30 7 7-18 20-8-8 19-19Z" fill="#11120f"/></svg>
+      </div>
+      <div class="loader-word">Balta bilenmiş durumda</div>
+    </div>
+  </div>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="Balta Burger ana sayfa">
+      <img src="assets/balta-logo.png" alt="Balta Burger simgesi" />
+      <span class="brand-word"><strong>Balta</strong><small>Burger</small></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      <a href="#menu">Menü</a>
+      <a href="#neden-balta">Neden Balta</a>
+      <a href="#barinaklar">Barınaklar</a>
+      <a href="#franchise">Franchise</a>
+      <a class="nav-cta" href="#barinaklar">Sipariş ver</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false"><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">Gerçek orman lezzetleri</div>
+        <h1>
+          <span>Burger</span>
+          <span class="stroke">değil.</span>
+          <span class="rust">Balta.</span>
+        </h1>
+        <div class="hero-lower">
+          <p class="hero-text">Günlük pişen ekmek, ev yapımı köfte, kendi yorumumuz soslar. Gösterişi bırak; acıktıysan doğru yerdesin.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-open-menu>
+              Menüyü gör
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <a class="btn btn-secondary" href="#barinaklar">Barınağı bul</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-parallax>
+        <div class="hero-frame"><img src="assets/kereste-hero.jpg" alt="Balta Burger Kereste Burger" /></div>
+        <div class="hero-badge"><strong>Hayvan<br />gibi<br />yerim</strong></div>
+        <div class="hero-number">01</div>
+      </div>
+      <div class="scroll-hint">Aşağı in</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">Kütük</div><div class="marquee-item">Kürek</div><div class="marquee-item">Kereste</div><div class="marquee-item">Meşe</div><div class="marquee-item">Testere</div><div class="marquee-item">Talaş</div><div class="marquee-item">Çıra</div>
+        <div class="marquee-item">Kütük</div><div class="marquee-item">Kürek</div><div class="marquee-item">Kereste</div><div class="marquee-item">Meşe</div><div class="marquee-item">Testere</div><div class="marquee-item">Talaş</div><div class="marquee-item">Çıra</div>
+      </div>
+    </div>
+
+    <section class="section burgers" id="menu">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">İmza burgerler</span>
+          <h2 class="section-title">Baltayı<br />seç.</h2>
+        </div>
+        <p class="section-copy">Her birinin huyu ayrı. Kimi közlenmiş sebzeyle, kimi mantarla, kimi tavuk köfteyle gelir. Ortak noktaları belli: yarım bırakılmaz.</p>
+      </div>
+
+      <div class="burger-stage reveal">
+        <div class="burger-tabs" role="tablist" aria-label="Burger çeşitleri">
+          <button class="burger-tab active" role="tab" aria-selected="true" data-key="kutuk"><span>01</span><strong>Kütük</strong></button>
+          <button class="burger-tab" role="tab" aria-selected="false" data-key="kurek"><span>02</span><strong>Kürek</strong></button>
+          <button class="burger-tab" role="tab" aria-selected="false" data-key="kereste"><span>03</span><strong>Kereste</strong></button>
+          <button class="burger-tab" role="tab" aria-selected="false" data-key="mese"><span>04</span><strong>Meşe</strong></button>
+        </div>
+
+        <div class="burger-panel">
+          <div class="burger-info">
+            <div class="burger-number" id="burgerNumber">01 / İmza ürün</div>
+            <h3 class="burger-name" id="burgerName">Kütük</h3>
+            <p class="burger-type" id="burgerType">Ev yapımı köfte</p>
+            <p class="burger-desc" id="burgerDesc">Közlenmiş patlıcan, soğan ve kapya biber; kasap sucuk, cheddar, Meksikan sos, barbekü sos, iceberg ve kornişon turşu.</p>
+            <div class="burger-meta">
+              <span class="pill" id="burgerGram">130 gr</span>
+              <span class="pill dark" id="burgerBig">Hayvan gibi yerim: 180 gr</span>
+            </div>
+          </div>
+          <div class="burger-art" id="burgerArt" data-word="KÜTÜK">
+            <img id="burgerImage" src="assets/kutuk.png" alt="Kütük Burger" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="neden-balta">
+      <div class="story-grid">
+        <div class="story-visual reveal">
+          <div class="story-photo"><img src="assets/kereste-hero.jpg" alt="Balta Burger imza burger sunumu" /></div>
+          <div class="story-card"><strong>Detaya<br />takılma.</strong><span>İyi malzeme, güçlü sos ve tam kararında pişen köfte. Gerisi laf.</span></div>
+        </div>
+
+        <div class="story-copy reveal">
+          <span class="section-kicker">Neden Balta?</span>
+          <h2 class="section-title">Orman<br />masalı<br />değil.</h2>
+          <p>Balta, burgeri süsleyip uzaktan seyretmen için yapmıyor. Günlük pişen ekmek, ev yapımı köfte ve kendi reçetesi soslarla doğrudan iştaha oynuyor.</p>
+          <div class="values">
+            <div class="value-row"><small>01</small><strong>Günlük ekmek</strong><span>Her burgerin başlangıcı; taze, tok ve sosu taşıyacak kadar sağlam.</span></div>
+            <div class="value-row"><small>02</small><strong>Ev yapımı köfte</strong><span>Lezzeti gizlemeyen, burgerin merkezinde duran gerçek köfte.</span></div>
+            <div class="value-row"><small>03</small><strong>Balta sosları</strong><span>Tanıdık sosların Balta usulü, daha cesur yorumları.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <blockquote class="reveal">İyi burger<br /><span>sessiz yenmez.</span></blockquote>
+    </section>
+
+    <section class="section shelters" id="barinaklar">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">Türkiye'nin dört bir yanında</span>
+          <h2 class="section-title">En yakın<br />barınak.</h2>
+        </div>
+        <p class="section-copy">Şehrini yaz, sana en yakın Balta noktasını bul. Sipariş ve yol tarifi için ilgili barınağı seç.</p>
+      </div>
+
+      <div class="branch-tools reveal">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input class="branch-search" id="branchSearch" type="search" placeholder="Şehir veya semt ara" aria-label="Şube ara" />
+        </div>
+        <div class="branch-count"><span id="branchCount">36</span>&nbsp;barınak gösteriliyor</div>
+      </div>
+
+      <div class="branch-grid reveal" id="branchGrid">
+        <a class="branch" data-search="Batman Çamlıtepe" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Batman+%C3%87aml%C4%B1tepe" target="_blank" rel="noopener"><span class="branch-no">001</span><span class="branch-arrow">↗</span><h3>Batman</h3><p>Çamlıtepe</p></a>
+        <a class="branch" data-search="Batman GAP" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Batman+GAP" target="_blank" rel="noopener"><span class="branch-no">002</span><span class="branch-arrow">↗</span><h3>Batman</h3><p>GAP</p></a>
+        <a class="branch" data-search="Diyarbakır 75. Cadde" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Diyarbak%C4%B1r+75.+Cadde" target="_blank" rel="noopener"><span class="branch-no">003</span><span class="branch-arrow">↗</span><h3>Diyarbakır</h3><p>75. Cadde</p></a>
+        <a class="branch" data-search="Mardin Artuklu" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Mardin+Artuklu" target="_blank" rel="noopener"><span class="branch-no">004</span><span class="branch-arrow">↗</span><h3>Mardin</h3><p>Artuklu</p></a>
+        <a class="branch" data-search="İstanbul Kadıköy" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+%C4%B0stanbul+Kad%C4%B1k%C3%B6y" target="_blank" rel="noopener"><span class="branch-no">005</span><span class="branch-arrow">↗</span><h3>İstanbul</h3><p>Kadıköy</p></a>
+        <a class="branch" data-search="İstanbul Beşiktaş" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+%C4%B0stanbul+Be%C5%9Fikta%C5%9F" target="_blank" rel="noopener"><span class="branch-no">006</span><span class="branch-arrow">↗</span><h3>İstanbul</h3><p>Beşiktaş</p></a>
+        <a class="branch" data-search="Van 2 Nisan Caddesi" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Van+2+Nisan+Caddesi" target="_blank" rel="noopener"><span class="branch-no">007</span><span class="branch-arrow">↗</span><h3>Van</h3><p>2 Nisan Caddesi</p></a>
+        <a class="branch" data-search="Elazığ Elysium Park AVM" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Elaz%C4%B1%C4%9F+Elysium+Park+AVM" target="_blank" rel="noopener"><span class="branch-no">008</span><span class="branch-arrow">↗</span><h3>Elazığ</h3><p>Elysium Park AVM</p></a>
+        <a class="branch" data-search="Mardin Kızıltepe" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Mardin+K%C4%B1z%C4%B1ltepe" target="_blank" rel="noopener"><span class="branch-no">009</span><span class="branch-arrow">↗</span><h3>Mardin</h3><p>Kızıltepe</p></a>
+        <a class="branch" data-search="Malatya Fahri Kayhan Caddesi" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Malatya+Fahri+Kayhan+Caddesi" target="_blank" rel="noopener"><span class="branch-no">010</span><span class="branch-arrow">↗</span><h3>Malatya</h3><p>Fahri Kayhan Caddesi</p></a>
+        <a class="branch" data-search="Cizre Yenişehir" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Cizre+Yeni%C5%9Fehir" target="_blank" rel="noopener"><span class="branch-no">011</span><span class="branch-arrow">↗</span><h3>Cizre</h3><p>Yenişehir</p></a>
+        <a class="branch" data-search="Bingöl Merkez" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Bing%C3%B6l+Merkez" target="_blank" rel="noopener"><span class="branch-no">012</span><span class="branch-arrow">↗</span><h3>Bingöl</h3><p>Merkez</p></a>
+        <a class="branch" data-search="Bursa Ataevler" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Bursa+Ataevler" target="_blank" rel="noopener"><span class="branch-no">013</span><span class="branch-arrow">↗</span><h3>Bursa</h3><p>Ataevler</p></a>
+        <a class="branch" data-search="Bursa Balkan" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Bursa+Balkan" target="_blank" rel="noopener"><span class="branch-no">014</span><span class="branch-arrow">↗</span><h3>Bursa</h3><p>Balkan</p></a>
+        <a class="branch" data-search="Hakkari Yüksekova" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Hakkari+Y%C3%BCksekova" target="_blank" rel="noopener"><span class="branch-no">015</span><span class="branch-arrow">↗</span><h3>Hakkari</h3><p>Yüksekova</p></a>
+        <a class="branch" data-search="Batman Gültepe" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Batman+G%C3%BCltepe" target="_blank" rel="noopener"><span class="branch-no">016</span><span class="branch-arrow">↗</span><h3>Batman</h3><p>Gültepe</p></a>
+        <a class="branch" data-search="Diyarbakır Bağlar" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Diyarbak%C4%B1r+Ba%C4%9Flar" target="_blank" rel="noopener"><span class="branch-no">017</span><span class="branch-arrow">↗</span><h3>Diyarbakır</h3><p>Bağlar</p></a>
+        <a class="branch" data-search="Gaziantep Şehitkamil" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Gaziantep+%C5%9Eehitkamil" target="_blank" rel="noopener"><span class="branch-no">018</span><span class="branch-arrow">↗</span><h3>Gaziantep</h3><p>Şehitkamil</p></a>
+        <a class="branch" data-search="Mersin Yakında" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Mersin+Yak%C4%B1nda" target="_blank" rel="noopener"><span class="branch-no">019</span><span class="branch-arrow">↗</span><h3>Mersin</h3><p>Yakında</p></a>
+        <a class="branch" data-search="Mardin Nusaybin" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Mardin+Nusaybin" target="_blank" rel="noopener"><span class="branch-no">020</span><span class="branch-arrow">↗</span><h3>Mardin</h3><p>Nusaybin</p></a>
+        <a class="branch" data-search="Mardin Midyat" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Mardin+Midyat" target="_blank" rel="noopener"><span class="branch-no">021</span><span class="branch-arrow">↗</span><h3>Mardin</h3><p>Midyat</p></a>
+        <a class="branch" data-search="Isparta Merkez" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Isparta+Merkez" target="_blank" rel="noopener"><span class="branch-no">022</span><span class="branch-arrow">↗</span><h3>Isparta</h3><p>Merkez</p></a>
+        <a class="branch" data-search="Balıkesir Altıeylül" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Bal%C4%B1kesir+Alt%C4%B1eyl%C3%BCl" target="_blank" rel="noopener"><span class="branch-no">023</span><span class="branch-arrow">↗</span><h3>Balıkesir</h3><p>Altıeylül</p></a>
+        <a class="branch" data-search="Erzurum Palandöken" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Erzurum+Paland%C3%B6ken" target="_blank" rel="noopener"><span class="branch-no">024</span><span class="branch-arrow">↗</span><h3>Erzurum</h3><p>Palandöken</p></a>
+        <a class="branch" data-search="Diyarbakır 50. Yol" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Diyarbak%C4%B1r+50.+Yol" target="_blank" rel="noopener"><span class="branch-no">025</span><span class="branch-arrow">↗</span><h3>Diyarbakır</h3><p>50. Yol</p></a>
+        <a class="branch" data-search="İzmir Buca" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+%C4%B0zmir+Buca" target="_blank" rel="noopener"><span class="branch-no">026</span><span class="branch-arrow">↗</span><h3>İzmir</h3><p>Buca</p></a>
+        <a class="branch" data-search="İzmir Bornova" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+%C4%B0zmir+Bornova" target="_blank" rel="noopener"><span class="branch-no">027</span><span class="branch-arrow">↗</span><h3>İzmir</h3><p>Bornova</p></a>
+        <a class="branch" data-search="Diyarbakır Ceylan AVM" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Diyarbak%C4%B1r+Ceylan+AVM" target="_blank" rel="noopener"><span class="branch-no">028</span><span class="branch-arrow">↗</span><h3>Diyarbakır</h3><p>Ceylan AVM</p></a>
+        <a class="branch" data-search="İzmir Urla Bamboo AVM" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+%C4%B0zmir+Urla+Bamboo+AVM" target="_blank" rel="noopener"><span class="branch-no">029</span><span class="branch-arrow">↗</span><h3>İzmir</h3><p>Urla Bamboo AVM</p></a>
+        <a class="branch" data-search="Ankara Çankaya" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Ankara+%C3%87ankaya" target="_blank" rel="noopener"><span class="branch-no">030</span><span class="branch-arrow">↗</span><h3>Ankara</h3><p>Çankaya</p></a>
+        <a class="branch" data-search="Diyarbakır Yenişehir" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Diyarbak%C4%B1r+Yeni%C5%9Fehir" target="_blank" rel="noopener"><span class="branch-no">031</span><span class="branch-arrow">↗</span><h3>Diyarbakır</h3><p>Yenişehir</p></a>
+        <a class="branch" data-search="Hakkari Şemdinli" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Hakkari+%C5%9Eemdinli" target="_blank" rel="noopener"><span class="branch-no">032</span><span class="branch-arrow">↗</span><h3>Hakkari</h3><p>Şemdinli</p></a>
+        <a class="branch" data-search="Hakkari Derecik" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Hakkari+Derecik" target="_blank" rel="noopener"><span class="branch-no">033</span><span class="branch-arrow">↗</span><h3>Hakkari</h3><p>Derecik</p></a>
+        <a class="branch" data-search="Tatvan Yakında" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Tatvan+Yak%C4%B1nda" target="_blank" rel="noopener"><span class="branch-no">034</span><span class="branch-arrow">↗</span><h3>Tatvan</h3><p>Yakında</p></a>
+        <a class="branch" data-search="Düzce Yakında" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+D%C3%BCzce+Yak%C4%B1nda" target="_blank" rel="noopener"><span class="branch-no">035</span><span class="branch-arrow">↗</span><h3>Düzce</h3><p>Yakında</p></a>
+        <a class="branch" data-search="Ankara Yakında" href="https://www.google.com/maps/search/?api=1&query=Balta+Burger+Ankara+Yak%C4%B1nda" target="_blank" rel="noopener"><span class="branch-no">036</span><span class="branch-arrow">↗</span><h3>Ankara</h3><p>Yakında</p></a>
+      </div>
+    </section>
+
+    <section class="section franchise" id="franchise">
+      <svg class="axe-outline" viewBox="0 0 320 420" fill="none" aria-hidden="true"><path d="M155 24c57 21 101 67 122 124l-92 62-74-86 44-100Z" stroke="#11120f" stroke-width="12"/><path d="m153 174 52 56-120 165-62-59 130-162Z" stroke="#11120f" stroke-width="12"/></svg>
+      <div class="franchise-wrap reveal">
+        <div>
+          <span class="section-kicker">Yeni bir barınak</span>
+          <h2 class="section-title">Baltayı<br />şehrine<br />indir.</h2>
+        </div>
+        <div class="franchise-side">
+          <p>Balta'nın ürün dili, operasyon düzeni ve orman ruhuyla kendi şehrinde yeni bir barınak açmak için franchise başvurusunu tamamla.</p>
+          <a class="btn btn-primary" href="https://baltaburger.com/franchise-basvuru/" target="_blank" rel="noopener">Başvuru formu <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/balta-logo.png" alt="" /><strong>Balta<br />Burger</strong></div>
+        <p>Günlük ekmek, ev yapımı köfte, özel soslar. Türkiye'nin dört bir yanındaki barınaklarda aynı iştah.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Keşfet</h4>
+        <a href="#menu">Menü</a>
+        <a href="#neden-balta">Neden Balta</a>
+        <a href="#barinaklar">Barınaklar</a>
+        <a href="#franchise">Franchise</a>
+      </div>
+      <div class="footer-col">
+        <h4>Takip et</h4>
+        <a href="https://www.instagram.com/baltaburger/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.facebook.com/baltaburger/" target="_blank" rel="noopener">Facebook ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Balta Burger</span><span>Hayvan gibi yerim.</span></div>
+  </footer>
+
+  <div class="menu-modal" id="menuModal" aria-hidden="true" role="dialog" aria-label="Balta Burger menüsü">
+    <div class="menu-backdrop" data-close-menu></div>
+    <div class="menu-sheet">
+      <button class="menu-close" data-close-menu aria-label="Menüyü kapat">×</button>
+      <h2>Balta<br />menü.</h2>
+      <p>Gramaj ve ürün bulunurluğu barınağa göre değişebilir.</p>
+      <div class="modal-item"><img src="assets/kutuk.png" alt="" /><div><h3>Kütük</h3><p>Köz sebzeler, kasap sucuk, cheddar, Meksikan ve barbekü sos.</p></div><span>130 / 180 gr</span></div>
+      <div class="modal-item"><img src="assets/kurek.png" alt="" /><div><h3>Kürek</h3><p>Marine soğan ve kapya biber, Meksikan ve Moskvich sos.</p></div><span>130 / 180 gr</span></div>
+      <div class="modal-item"><img src="assets/kereste.png" alt="" /><div><h3>Kereste</h3><p>Marine mantar ve soğan, cheddar, Meksikan ve ranch sos.</p></div><span>130 / 180 gr</span></div>
+      <div class="modal-item"><img src="assets/mese.png" alt="" /><div><h3>Meşe</h3><p>Tavuk köfte, domates, kuru soğan, ranch sos ve turşu.</p></div><span>160 / 320 gr</span></div>
+      <div class="modal-item"><img src="assets/kutuk.png" alt="" /><div><h3>Testere</h3><p>Köz patlıcan ve kapya, karamelize soğan, Meksikan ve çıra sos.</p></div><span>130 / 180 gr</span></div>
+      <div class="modal-item"><img src="assets/kereste.png" alt="" /><div><h3>Talaş</h3><p>Karamelize mantar ve soğan, Meksikan ve bernez sos.</p></div><span>130 / 180 gr</span></div>
+      <div class="modal-item"><img src="assets/mese.png" alt="" /><div><h3>Çıra</h3><p>Tavuk köfte, mantar, soğan, cheddar, Meksikan ve çıra sos.</p></div><span>160 / 320 gr</span></div>
+    </div>
+  </div>
+
+  <script>
+    const burgerData = {
+      kutuk: {
+        no: "01 / İmza ürün",
+        name: "Kütük",
+        type: "Ev yapımı köfte",
+        desc: "Közlenmiş patlıcan, soğan ve kapya biber; kasap sucuk, cheddar, Meksikan sos, barbekü sos, iceberg ve kornişon turşu.",
+        gram: "130 gr",
+        big: "Hayvan gibi yerim: 180 gr",
+        image: "assets/kutuk.png"
+      },
+      kurek: {
+        no: "02 / İmza ürün",
+        name: "Kürek",
+        type: "Ev yapımı köfte",
+        desc: "Marine edilmiş soğan ve kapya biber; Meksikan sos, Moskvich sos, iceberg, kornişon turşu ve günlük pişen ekmek.",
+        gram: "130 gr",
+        big: "Hayvan gibi yerim: 180 gr",
+        image: "assets/kurek.png"
+      },
+      kereste: {
+        no: "03 / İmza ürün",
+        name: "Kereste",
+        type: "Ev yapımı köfte",
+        desc: "Marine edilmiş soğan ve mantar; cheddar, Meksikan sos, ranch sos, iceberg ve kornişon turşu.",
+        gram: "130 gr",
+        big: "Hayvan gibi yerim: 180 gr",
+        image: "assets/kereste.png"
+      },
+      mese: {
+        no: "04 / Tavuk burger",
+        name: "Meşe",
+        type: "Tavuk köfte",
+        desc: "Özenle hazırlanan tavuk köfte; domates, kuru soğan, ranch sos, kornişon turşu, iceberg ve günlük pişen ekmek.",
+        gram: "160 gr",
+        big: "Hayvan gibi yerim: 320 gr",
+        image: "assets/mese.png"
+      }
+    };
+
+    const loader = document.getElementById("loader");
+    window.addEventListener("load", () => setTimeout(() => loader.classList.add("done"), 420));
+
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 24), { passive: true });
+
+    const menuToggle = document.getElementById("menuToggle");
+    menuToggle.addEventListener("click", () => {
+      const open = document.body.classList.toggle("menu-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".nav a").forEach(link => link.addEventListener("click", () => {
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .13 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const art = document.getElementById("burgerArt");
+    const image = document.getElementById("burgerImage");
+    const name = document.getElementById("burgerName");
+    const number = document.getElementById("burgerNumber");
+    const type = document.getElementById("burgerType");
+    const desc = document.getElementById("burgerDesc");
+    const gram = document.getElementById("burgerGram");
+    const big = document.getElementById("burgerBig");
+
+    document.querySelectorAll(".burger-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        if (tab.classList.contains("active")) return;
+        document.querySelectorAll(".burger-tab").forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        const data = burgerData[tab.dataset.key];
+        art.classList.add("switching");
+        setTimeout(() => {
+          number.textContent = data.no;
+          name.textContent = data.name;
+          type.textContent = data.type;
+          desc.textContent = data.desc;
+          gram.textContent = data.gram;
+          big.textContent = data.big;
+          image.src = data.image;
+          image.alt = `${data.name} Burger`;
+          art.dataset.word = data.name.toLocaleUpperCase("tr-TR");
+          art.classList.remove("switching");
+        }, 250);
+      });
+    });
+
+    const menuModal = document.getElementById("menuModal");
+    function openMenu() {
+      menuModal.classList.add("open");
+      menuModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeMenu() {
+      menuModal.classList.remove("open");
+      menuModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-open-menu]").forEach(btn => btn.addEventListener("click", openMenu));
+    document.querySelectorAll("[data-close-menu]").forEach(btn => btn.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+
+    const search = document.getElementById("branchSearch");
+    const branches = [...document.querySelectorAll(".branch")];
+    const count = document.getElementById("branchCount");
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLocaleLowerCase("tr-TR");
+      let visible = 0;
+      branches.forEach(branch => {
+        const match = branch.dataset.search.toLocaleLowerCase("tr-TR").includes(query);
+        branch.classList.toggle("hidden", !match);
+        if (match) visible++;
+      });
+      count.textContent = visible;
+    });
+
+    const parallax = document.querySelector("[data-parallax]");
+    if (window.matchMedia("(pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("mousemove", event => {
+        const x = (event.clientX / window.innerWidth - .5) * 10;
+        const y = (event.clientY / window.innerHeight - .5) * 8;
+        parallax.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }
+  </script>
+</body>
+</html>
